@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstralTube</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* ======================================================
+   ASTRALТUBE — Redesign con sistema de diseño Astral
+====================================================== */
+:root {
+  --accent: #4169e1;
+  --accent-cyan: #0ff;
+  --accent-purple: #7b5bff;
+  --bg: #06070d;
+  --bg2: #0a0c15;
+  --bg3: #0f1220;
+  --card: #111525;
+  --card2: #161b2e;
+  --card-hover: rgba(65,105,225,0.18);
+  --border: rgba(255,255,255,0.06);
+  --text: #e7f0ff;
+  --muted: rgba(200,220,255,0.55);
+  --header-bg: #080c18;
+  --highlight: #ff3366;
+  --accent-rgb: 65,105,225;
+  --transition: 0.3s;
+}
+
+/* Tema claro */
+body.light-theme {
+  --bg: #f0f2f5;
+  --bg2: #e8eaf0;
+  --bg3: #e0e3ec;
+  --card: rgba(255,255,255,0.85);
+  --card2: rgba(240,241,248,0.9);
+  --card-hover: rgba(65,105,225,0.08);
+  --border: rgba(0,0,0,0.08);
+  --text: #1c1e30;
+  --muted: rgba(30,40,80,0.55);
+  --header-bg: rgba(255,255,255,0.95);
+  --highlight: #e0194f;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+  animation-duration: 0.001s !important;
+  transition-duration: 0.001s !important;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb),0.4); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb),0.7); }
+
+/* ===========================
+   FONDO ESPACIAL
+=========================== */
+.space-background {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #06070d 0%, #0a0c20 100%);
+  z-index: -2;
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+body.light-theme .space-background {
+  background: linear-gradient(135deg, #dde3f8 0%, #f0f2f5 100%);
+}
+
+.stars { position: absolute; width: 100%; height: 100%; z-index: -1; }
+
+.star {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 50%;
+  animation: twinkle var(--duration, 4s) infinite ease-in-out;
+  opacity: var(--opacity, 0.7);
+}
+
+body.light-theme .star { background-color: #4169e1; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: var(--opacity, 0.7); }
+  50% { opacity: 0.15; }
+}
+
+/* ===========================
+   HEADER
+=========================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  height: 58px;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.logo i { font-size: 1.2rem; background: none; -webkit-background-clip: unset; background-clip: unset; color: var(--accent-cyan); }
+
+.search-container {
+  flex: 1;
+  max-width: 500px;
+  position: relative;
+}
+
+.search-container form { display: flex; width: 100%; }
+
+.search-container input {
+  flex: 1;
+  padding: 8px 14px 8px 38px;
+  border-radius: 9px 0 0 9px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb),0.5);
+  background: rgba(255,255,255,0.07);
+}
+
+body.light-theme .search-container input {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.1);
+}
+
+.search-container button {
+  padding: 8px 16px;
+  border-radius: 0 9px 9px 0;
+  border: 1px solid var(--border);
+  border-left: none;
+  background: rgba(var(--accent-rgb),0.18);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-container button:hover { background: rgba(var(--accent-rgb),0.35); }
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.hdr-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.hdr-btn:hover {
+  color: var(--text);
+  border-color: rgba(var(--accent-rgb),0.4);
+  background: rgba(var(--accent-rgb),0.08);
+}
+
+/* ===========================
+   LAYOUT PRINCIPAL
+=========================== */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 58px);
+}
+
+/* ===========================
+   CONTENIDO
+=========================== */
+.content {
+  flex: 1;
+  padding: 28px 24px;
+  padding-bottom: 80px; /* espacio para la bottom nav */
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title i {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 700px;
+}
+
+.section-desc a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.section-desc a:hover { text-decoration: underline; }
+
+/* ===========================
+   GRID DE VIDEOS
+=========================== */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1200px) { .videos-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } }
+@media (max-width: 768px) { .videos-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+@media (max-width: 576px) { .videos-grid { grid-template-columns: 1fr; } }
+
+/* ===========================
+   TARJETA DE VIDEO
+=========================== */
+.video-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  animation: cardAppear 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275),
+              box-shadow 0.4s ease,
+              border-color 0.3s ease;
+}
+
+@keyframes cardAppear {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.video-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 24px rgba(var(--accent-rgb),0.25);
+  border-color: rgba(var(--accent-rgb),0.4);
+}
+
+.video-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  transition: 0.5s;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.video-card:hover::before { left: 100%; }
+
+.video-thumbnail {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.19,1,0.22,1);
+  flex-shrink: 0;
+}
+
+.video-card:hover .video-thumbnail { transform: scale(1.06); }
+
+.video-info {
+  padding: 10px 12px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--card);
+  transition: background 0.3s;
+}
+
+.video-card:hover .video-info { background: var(--card2); }
+
+.video-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.video-channel {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Botón play */
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%) scale(0);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--highlight);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  z-index: 3;
+  box-shadow: 0 0 24px rgba(255,51,102,0.5);
+}
+
+.video-card:hover .play-button {
+  transform: translate(-50%, -60%) scale(1);
+  opacity: 1;
+}
+
+/* ===========================
+   MODAL DE VIDEO
+=========================== */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.video-modal.show { opacity: 1; visibility: visible; }
+
+.video-container {
+  width: 90%;
+  max-width: 1000px;
+  position: relative;
+}
+
+.video-iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+  border-radius: 12px;
+}
+
+.close-modal {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  color: var(--muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05);
+  transition: all 0.2s;
+}
+
+.close-modal:hover { color: var(--text); background: rgba(var(--accent-rgb),0.15); border-color: rgba(var(--accent-rgb),0.4); }
+
+/* ===========================
+   LOADER
+=========================== */
+.loader {
+  display: none;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.loader.show { display: flex; }
+
+.loader-spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  border-top-color: var(--accent-cyan);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===========================
+   ERROR / SIN RESULTADOS
+=========================== */
+.error-message {
+  display: none;
+  text-align: center;
+  padding: 24px;
+  background: rgba(255,51,102,0.1);
+  border: 1px solid rgba(255,51,102,0.25);
+  border-radius: 12px;
+  color: var(--text);
+  margin: 2rem 0;
+}
+
+.error-message.show { display: block; }
+
+.no-results {
+  text-align: center;
+  padding: 28px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  margin: 2rem 0;
+}
+
+/* ===========================
+   BARRA INFERIOR (bottom nav)
+=========================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: var(--header-bg);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  /* Colapsado: solo muestra el handle (40px) */
+  transform: translateY(calc(100% - 40px));
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bottom-nav.open {
+  transform: translateY(0);
+}
+
+/* Handle / botón toggle */
+.bottom-nav-handle {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  gap: 10px;
+  user-select: none;
+}
+
+.bottom-nav-handle-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.bottom-nav.open .bottom-nav-handle-label { color: var(--accent-cyan); }
+
+/* Flecha CSS pura — sin emojis */
+.nav-arrow {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--muted);
+  border-top: 2px solid var(--muted);
+  transform: rotate(-45deg) translateY(2px); /* apunta hacia arriba */
+  transition: transform 0.35s ease, border-color 0.2s;
+}
+
+.bottom-nav.open .nav-arrow {
+  transform: rotate(135deg) translateY(2px); /* apunta hacia abajo */
+  border-color: var(--accent-cyan);
+}
+
+/* Barra decorativa del handle */
+.handle-bar {
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: background 0.2s;
+}
+
+.bottom-nav.open .handle-bar { background: rgba(var(--accent-rgb),0.35); }
+
+/* Ítems de navegación */
+.bottom-nav-items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bottom-nav-items::-webkit-scrollbar { display: none; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.nav-item i { font-size: 1rem; }
+
+.nav-item:hover {
+  color: var(--text);
+  border-color: rgba(var(--accent-rgb),0.35);
+  background: rgba(var(--accent-rgb),0.08);
+}
+
+.nav-item.active {
+  background: rgba(var(--accent-rgb),0.14);
+  border-color: rgba(var(--accent-rgb),0.45);
+  color: var(--text);
+}
+
+.nav-item.active i { color: var(--accent-cyan); }
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 600px) {
+  header { padding: 0 12px; gap: 8px; }
+  .logo-text { display: none; }
+  .search-container { max-width: none; }
+  .content { padding: 16px 14px 80px; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Fondo espacial -->
+    <div class="space-background">
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-play-circle"></i>
+            <span class="logo-text">AstralTube</span>
+        </div>
+
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <form id="searchForm">
+                <input type="text" id="searchInput" placeholder="Buscar videos...">
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+
+        <div class="header-actions">
+            <button class="hdr-btn" id="themeToggle" title="Cambiar tema">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Layout principal -->
+    <div class="main-container">
+        <!-- Contenido -->
+        <div class="content">
+            <h1 class="section-title" id="sectionTitle">
+                <i class="fas fa-fire"></i> Tendencias
+            </h1>
+            <p class="section-desc">
+                YouTube con miniaturas visibles. Si no carga, recarga la pagina.
+                <br>
+                ¿Eres maestro? Lee nuestros consejos: <a href="teacher.html">aqui</a>.
+                <br>
+                Nota: si al seleccionar un video sale uno diferente, es un anuncio. Presiona reproducir y saltate el anuncio.
+            </p>
+
+            <!-- Loader principal -->
+            <div class="loader" id="loader">
+                <div class="loader-spinner"></div>
+            </div>
+
+            <!-- Error -->
+            <div class="error-message" id="errorMessage">
+                Ha ocurrido un error al cargar los videos. Por favor, intenta de nuevo mas tarde.
+            </div>
+
+            <!-- Grid de videos -->
+            <div class="videos-grid" id="videosGrid"></div>
+
+            <!-- Loader carga infinita -->
+            <div class="loader" id="infiniteLoader">
+                <div class="loader-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de video -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-container">
+            <div class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </div>
+            <iframe id="videoIframe" class="video-iframe" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Barra inferior de navegacion -->
+    <nav class="bottom-nav" id="bottomNav">
+        <!-- Handle / toggle -->
+        <div class="bottom-nav-handle" id="navHandle">
+            <div class="handle-bar"></div>
+            <div class="nav-arrow"></div>
+            <span class="bottom-nav-handle-label">Categorias</span>
+        </div>
+
+        <!-- Items de navegacion -->
+        <div class="bottom-nav-items">
+            <div class="nav-item active" data-section="trending">
+                <i class="fas fa-fire"></i> Tendencias
+            </div>
+            <div class="nav-item" data-section="music">
+                <i class="fas fa-music"></i> Musica
+            </div>
+            <div class="nav-item" data-section="gaming">
+                <i class="fas fa-gamepad"></i> Gaming
+            </div>
+            <div class="nav-item" data-section="news">
+                <i class="fas fa-newspaper"></i> Noticias
+            </div>
+            <div class="nav-item" data-section="learning">
+                <i class="fas fa-graduation-cap"></i> Aprendizaje
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // ——— Configuracion API ———
+        const API_KEY = 'AIzaSyCNYcuCeXh30sV0Acrfze8km85taL09LO4';
+        const MAX_RESULTS = 12;
+
+        let nextPageToken = '';
+        let currentQuery = '';
+        let currentCategory = 'trending';
+        let isLoading = false;
+        let hasMoreVideos = true;
+
+        // Elementos del DOM
+        const starsContainer = document.getElementById('stars');
+        const videosGrid     = document.getElementById('videosGrid');
+        const searchForm     = document.getElementById('searchForm');
+        const searchInput    = document.getElementById('searchInput');
+        const loader         = document.getElementById('loader');
+        const infiniteLoader = document.getElementById('infiniteLoader');
+        const errorMessage   = document.getElementById('errorMessage');
+        const videoModal     = document.getElementById('videoModal');
+        const videoIframe    = document.getElementById('videoIframe');
+        const closeModal     = document.getElementById('closeModal');
+        const themeToggle    = document.getElementById('themeToggle');
+        const sectionTitle   = document.getElementById('sectionTitle');
+        const bottomNav      = document.getElementById('bottomNav');
+        const navHandle      = document.getElementById('navHandle');
+        const navItems       = document.querySelectorAll('.nav-item');
+
+        // ——— Estrellas ———
+        function createStars() {
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3;
+                star.style.width = star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top  = `${Math.random() * 100}%`;
+                star.style.setProperty('--duration', `${3 + Math.random() * 7}s`);
+                star.style.setProperty('--opacity', `${0.5 + Math.random() * 0.5}`);
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // ——— Toggle barra inferior ———
+        navHandle.addEventListener('click', () => {
+            bottomNav.classList.toggle('open');
+        });
+
+        // Cerrar la barra al seleccionar una categoria
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const section = item.getAttribute('data-section');
+                changeSection(section);
+                bottomNav.classList.remove('open');
+            });
+        });
+
+        // ——— Formatters ———
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000)    return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
+        function formatDate(publishedAt) {
+            const diff = Math.ceil(Math.abs(new Date() - new Date(publishedAt)) / 86400000);
+            if (diff === 1) return 'hace 1 dia';
+            if (diff < 30)  return `hace ${diff} dias`;
+            if (diff < 365) { const m = Math.floor(diff / 30); return `hace ${m} ${m === 1 ? 'mes' : 'meses'}`; }
+            const y = Math.floor(diff / 365);
+            return `hace ${y} ${y === 1 ? 'año' : 'años'}`;
+        }
+
+        // ——— Tarjeta de video ———
+        function createVideoCard(video, index) {
+            const videoId = video.id.videoId || video.id;
+            const snippet = video.snippet;
+
+            const card = document.createElement('div');
+            card.className = 'video-card';
+            card.setAttribute('data-video-id', videoId);
+            card.style.animationDelay = `${index * 0.07}s`;
+
+            card.innerHTML = `
+                <img src="${snippet.thumbnails.high.url}" alt="${snippet.title}" class="video-thumbnail">
+                <div class="video-info">
+                    <div>
+                        <div class="video-title">${snippet.title}</div>
+                        <div class="video-channel">${snippet.channelTitle}</div>
+                    </div>
+                    <div class="video-stats">
+                        <span>${formatDate(snippet.publishedAt)}</span>
+                    </div>
+                </div>
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            `;
+
+            card.addEventListener('click', () => openVideoModal(videoId));
+            return card;
+        }
+
+        // ——— Modal ———
+        function openVideoModal(videoId) {
+            videoIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            videoModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            videoModal.classList.remove('show');
+            videoIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        // ——— Carga de videos ———
+        async function loadMoreVideos() {
+            if (isLoading || !hasMoreVideos) return;
+            isLoading = true;
+            showInfiniteLoader();
+
+            try {
+                const categoryMap = {
+                    trending: 'videoCategoryId=1',
+                    music:    'videoCategoryId=10',
+                    gaming:   'videoCategoryId=20',
+                    news:     'videoCategoryId=25',
+                    learning: 'videoCategoryId=27'
+                };
+
+                let url;
+                if (currentQuery) {
+                    url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=${MAX_RESULTS}&q=${encodeURIComponent(currentQuery)}&type=video&key=${API_KEY}`;
+                } else if (currentCategory) {
+                    const param = categoryMap[currentCategory] || '';
+                    url = `https://www.googleapis.com/youtube/v3/videos?part=snippet&chart=mostPopular&${param}&maxResults=${MAX_RESULTS}&key=${API_KEY}`;
+                } else {
+                    url = `https://www.googleapis.com/youtube/v3/videos?part=snippet&chart=mostPopular&maxResults=${MAX_RESULTS}&key=${API_KEY}`;
+                }
+
+                if (nextPageToken) url += `&pageToken=${nextPageToken}`;
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.error) throw new Error(data.error.message);
+
+                nextPageToken = data.nextPageToken || '';
+                if (!nextPageToken) hasMoreVideos = false;
+
+                if (data.items.length === 0) {
+                    if (videosGrid.children.length === 0) showNoResults();
+                    hasMoreVideos = false;
+                    return;
+                }
+
+                const startIndex = videosGrid.children.length;
+                data.items.forEach((video, i) => {
+                    videosGrid.appendChild(createVideoCard(video, startIndex + i));
+                });
+
+            } catch (error) {
+                console.error('Error al cargar videos:', error);
+                if (videosGrid.children.length === 0) showError();
+            } finally {
+                isLoading = false;
+                hideInfiniteLoader();
+            }
+        }
+
+        async function searchVideos(query, category = '') {
+            showLoader();
+            clearVideos();
+            hideError();
+            nextPageToken = '';
+            currentQuery  = query;
+            currentCategory = category;
+            hasMoreVideos = true;
+            try { await loadMoreVideos(); }
+            catch (e) { console.error(e); showError(); }
+            finally { hideLoader(); }
+        }
+
+        // ——— Cambio de sección ———
+        function changeSection(section) {
+            navItems.forEach(item => {
+                item.classList.toggle('active', item.getAttribute('data-section') === section);
+            });
+
+            const icons = { trending:'fas fa-fire', music:'fas fa-music', gaming:'fas fa-gamepad', news:'fas fa-newspaper', learning:'fas fa-graduation-cap' };
+            const names = { trending:'Tendencias', music:'Musica', gaming:'Gaming', news:'Noticias', learning:'Aprendizaje' };
+
+            sectionTitle.innerHTML = `<i class="${icons[section]}"></i> ${names[section]}`;
+            searchVideos('', section);
+        }
+
+        // ——— Tema ———
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const icon = themeToggle.querySelector('i');
+            icon.className = document.body.classList.contains('light-theme') ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+        }
+
+        function loadSavedTheme() {
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.classList.add('light-theme');
+                themeToggle.querySelector('i').className = 'fas fa-sun';
+            }
+        }
+
+        // ——— Scroll infinito ———
+        function handleScroll() {
+            const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+            if (scrollTop + clientHeight >= scrollHeight - 200 && !isLoading && hasMoreVideos) {
+                loadMoreVideos();
+            }
+        }
+
+        // ——— Helpers ———
+        function showLoader()       { loader.classList.add('show'); }
+        function hideLoader()       { loader.classList.remove('show'); }
+        function showInfiniteLoader(){ infiniteLoader.classList.add('show'); }
+        function hideInfiniteLoader(){ infiniteLoader.classList.remove('show'); }
+        function showError()        { errorMessage.classList.add('show'); }
+        function hideError()        { errorMessage.classList.remove('show'); }
+        function clearVideos()      { videosGrid.innerHTML = ''; }
+
+        function showNoResults() {
+            const el = document.createElement('div');
+            el.className = 'no-results';
+            el.textContent = 'No se encontraron videos. Intenta con otros terminos.';
+            videosGrid.appendChild(el);
+        }
+
+        // ——— Event Listeners ———
+        searchForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const q = searchInput.value.trim();
+            if (q) searchVideos(q);
+        });
+
+        closeModal.addEventListener('click', closeVideoModal);
+
+        videoModal.addEventListener('click', e => {
+            if (e.target === videoModal) closeVideoModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && videoModal.classList.contains('show')) closeVideoModal();
+        });
+
+        themeToggle.addEventListener('click', toggleTheme);
+        window.addEventListener('scroll', handleScroll);
+
+        // ——— Inicializacion ———
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            loadSavedTheme();
+            searchVideos('', 'trending');
+        });
+    </script>
+</body>
+</html>
